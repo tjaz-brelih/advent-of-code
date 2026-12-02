@@ -8,8 +8,6 @@
 *.user
 *.userosscache
 *.sln.docstates
-generate-files.exe
-*.input*.txt
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -330,3 +328,8 @@ ASALocalRun/
 
 # MFractors (Xamarin productivity tool) working folder 
 .mfractor/
+
+# Custom stuff
+generate-files.exe
+*.input*.txt
+!tools/**/PublishProfiles/*.pubxml
