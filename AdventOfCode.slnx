@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="common/common.csproj" />
+  <Project Path="tools/generate-files/generate-files.csproj" />
+</Solution>

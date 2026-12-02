@@ -1,0 +1,46 @@
+# Advent of Code
+
+Each day is a [file-based app](https://learn.microsoft.com/dotnet/core/sdk/file-based-apps) at `<year>/DayNN.cs`
+with its puzzle input next to it as `DayNN.input.txt` (git-ignored). Days that need more than one source file
+pull their helpers in from `<year>/DayNN/` with `#:include`. 2019 is F# and uses `DayNN.fsx` scripts.
+
+Requires .NET SDK 11 or newer (`#:include`).
+
+```
+dotnet run 2025/Day01.cs     # C# day
+dotnet fsi 2019/Day01.fsx    # F# day (2019)
+```
+
+Shared helpers live in `common/` and are referenced from days with `#:project ../common/common.csproj`.
+`Helpers.ReadInputFile()` / `Helpers.OpenInput()` read the input next to the calling source file, regardless of the working directory.
+
+## Tools
+
+Contains various tools used for managing projects and files.
+
+### generate-files
+
+Used for creating new day files in the supplied year folder (`DayNN.cs` and `DayNN.input.txt` files).
+Tool can be used in two ways:
+
+- Use it directly with `dotnet run`:
+
+```
+dotnet run --project tools/generate-files -- --year 2026 --day 3
+```
+
+- Generate an executable with `dotnet publish`.
+The provided publish profile also copies the generated executable to repository root:
+
+```
+dotnet publish tools/generate-files -p:PublishProfile=FolderProfile
+./generate-files.exe --year 2026 --day 3
+```
+
+# Notes
+
+This repository is based on a privated repository I previously used for Advent of Code, but it was privated for a couple of reasons:
+- Full inputs were commited to it.
+- It used a solution per year layout.
+
+Previous AoC solutions should still be valid, although I have not tested every single one of them.

@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run current C# day",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["run", "${file}"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run current F# script",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["fsi", "${file}"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Generate day files",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project", "tools/generate-files",
+        "--",
+        "--year", "${input:year}",
+        "--day", "${input:day}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "year",
+      "type": "promptString",
+      "description": "Advent of Code year",
+      "default": "2026"
+    },
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day number"
+    }
+  ]
+}
