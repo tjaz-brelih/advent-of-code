@@ -23,14 +23,19 @@ Contains various tools used for managing projects and files.
 Used for creating new day files in the supplied year folder (`DayNN.cs` and `DayNN.input.txt` files).
 Tool can be used in two ways:
 
-- Use it directly with `dotnet run`:
+- Run it through VS Code:
+  1. Open Command Pallette with `Ctrl+Shift+P`.
+  2. Choose `Tasks: Run Task`, then select `Generate day files`.
+  3. Enter the year and day when prompted.
+
+- Run it with `dotnet run`:
 
 ```
 dotnet run --project tools/generate-files -- --year 2026 --day 3
 ```
 
 - Generate an executable with `dotnet publish`.
-The provided publish profile also copies the generated executable to repository root:
+The provided publish profile copies the generated executable to repository root:
 
 ```
 dotnet publish tools/generate-files -p:PublishProfile=FolderProfile
