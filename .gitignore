@@ -331,5 +331,6 @@ ASALocalRun/
 
 # Custom stuff
 generate-files.exe
-*.input*.txt
+Day*.input*.txt
+Day*.test.txt
 !tools/**/PublishProfiles/*.pubxml
