@@ -7,7 +7,7 @@ pull their helpers in from `<year>/DayNN/` with `#:include`. 2019 is F# and uses
 Requires .NET SDK 11 or newer (`#:include`).
 
 ```
-dotnet run 2025/Day01.cs     # C# day
+dotnet run 2026/Day01.cs     # C# day
 dotnet fsi 2019/Day01.fsx    # F# day (2019)
 ```
 
@@ -20,8 +20,8 @@ Contains various tools used for managing projects and files.
 
 ### generate-files
 
-Used for creating new day files in the supplied year folder (`DayNN.cs` and `DayNN.input.txt` files).
-Tool can be used in two ways:
+Creates files for the provided year and day (`<year>/Day<day>.cs` and `<year>/Day<day>.input.txt`).
+The tool can be invoked in several ways:
 
 - Run it through VS Code:
   1. Open Command Pallette with `Ctrl+Shift+P`.
@@ -31,21 +31,22 @@ Tool can be used in two ways:
 - Run it with `dotnet run`:
 
 ```
-dotnet run --project tools/generate-files -- --year 2026 --day 3
+dotnet run --project tools/generate-files -- --year 2026 --day 1
 ```
 
-- Generate an executable with `dotnet publish`.
+- Generate an executable with `dotnet publish`. The tool can then be run directly through terminal.
 The provided publish profile copies the generated executable to repository root:
 
 ```
 dotnet publish tools/generate-files -p:PublishProfile=FolderProfile
-./generate-files.exe --year 2026 --day 3
+./generate-files.exe --year 2026 --day 1
 ```
 
 # Notes
 
-This repository is based on a privated repository I previously used for Advent of Code, but it was privated for a couple of reasons:
+This repository is based on a privated repository I previously used for Advent of Code.
+It was privated for a couple of reasons:
 - Full inputs were commited to it.
 - It used a solution per year layout.
 
-Previous AoC solutions should still be valid, although I have not tested every single one of them.
+Previous solutions should still be valid, although I have not tested every single one of them.
