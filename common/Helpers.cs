@@ -77,4 +77,16 @@ public static class Helpers
             }
         }
     }
+
+
+    public static IEnumerable<int> IndexesOf<T>(this IEnumerable<T> source, T value)
+    {
+        for (int i = 0; i < source.Count(); i++)
+        {
+            if (EqualityComparer<T>.Default.Equals(source.ElementAt(i), value))
+            {
+                yield return i;
+            }
+        }
+    }
 }
