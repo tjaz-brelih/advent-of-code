@@ -89,4 +89,12 @@ public static class Helpers
             }
         }
     }
+
+    public static T GetOrCreate<T, U>(this IDictionary<U, T> dict, U key)
+        where T : new()
+        where U : notnull
+    {
+        if (!dict.TryGetValue(key, out var value)) { value = new T(); dict[key] = value; }
+        return value;
+    }
 }
