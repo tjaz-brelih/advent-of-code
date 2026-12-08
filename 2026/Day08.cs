@@ -5,29 +5,35 @@ using Common;
 var lines = Helpers.ReadInputFile();
 
 var seed = lines[0][6..];
-var start = int.Parse(lines[1].AsSpan()[16..]);
+var start = long.Parse(lines[1].AsSpan()[16..]);
 var length = int.Parse(lines[2].AsSpan()[17..]);
 
 
-var password = new List<char>(seed);
-var index = 0;
+PrintSolution(seed, start, length);
+PrintSolution(seed, start + 100000000000000, length);
 
-while (password.Count < start + length)
+
+static void PrintSolution(ReadOnlySpan<char> seed, long start, int length)
 {
-    for (var i = index + index; i >= index; i--)
-    {
-        password.Add(password[i]);
-    }
-
-    index++;
+    for (var index = start - 1; index < start - 1 + length; index++) { Console.Write(GetOriginalChar(seed, index)); }
+    Console.WriteLine();   
 }
 
-PrintResult(password, start, length);
-
-
-
-
-static void PrintResult(IEnumerable<char> result, int start, int length)
+static char GetOriginalChar(ReadOnlySpan<char> input, long index)
 {
-    foreach (var c in result.Skip(start - 1).Take(length)) { Console.Write(c); }
+    do
+    {
+        var offset = index - input.Length + 1;
+        var step = (long)Math.Ceiling((Math.Sqrt(8 * offset + 1) - 1) / 2.0);
+
+        var stepEndIndex = (step * (step + 1) / 2) + input.Length - 1;
+        var stepStartIndex = stepEndIndex - step + 1;
+
+        var mirrorStartIndex = step - 1;
+        var mirrorEndIndex = mirrorStartIndex + step - 1;
+
+        index = mirrorEndIndex - index + stepStartIndex;
+    } while (index >= input.Length);
+
+    return input[(int)index];
 }
